@@ -360,6 +360,7 @@ public final class SheepSolver {
         private final long deadline;
         private final int[] freeArr;
         private final int[] freeKindBuf;
+        private final int[] unlockHash;
         private final int[] freePos;
         private int freeSize;
         private long hash;
@@ -395,6 +396,10 @@ public final class SheepSolver {
             this.nKinds = i;
             this.blockers = iArr3;
             this.unlocks = iArr4;
+            this.unlockHash = new int[length];
+            for (int i0 = 0; i0 < length; i0++) {
+                this.unlockHash[i0] = Arrays.hashCode(iArr4[i0]);
+            }
             this.kind = iArr;
             this.slotLimit = i2;
             this.restarts = Math.max(1, i3);
@@ -648,6 +653,25 @@ public final class SheepSolver {
                 this.keyBuf[n] = (((long) score) << 20) | i6;
                 n++;
             }
+            // 廉价支配规则：同种类且解锁集合相同的可选牌只留一张（用预计算哈希快速比较）
+            int m = 0;
+            for (int t = 0; t < n; t++) {
+                int idx = (int) (this.keyBuf[t] & 0xFFFFF);
+                boolean dup = false;
+                for (int q = 0; q < m; q++) {
+                    int idx2 = (int) (this.keyBuf[q] & 0xFFFFF);
+                    if (this.kind[idx] == this.kind[idx2] && this.unlockHash[idx] == this.unlockHash[idx2]
+                            && Arrays.equals(this.unlocks[idx], this.unlocks[idx2])) {
+                        dup = true;
+                        break;
+                    }
+                }
+                if (!dup) {
+                    this.keyBuf[m] = this.keyBuf[t];
+                    m++;
+                }
+            }
+            n = m;
             Arrays.sort(this.keyBuf, 0, n);
             for (int t = 0; t < n; t++) {
                 this.scratchC[t] = (int) (this.keyBuf[n - 1 - t] & 0xFFFFF);
