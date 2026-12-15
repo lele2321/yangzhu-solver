@@ -420,7 +420,7 @@ public final class SheepSolver {
             }
             this.staticScore = new int[this.n];
             for (int i7 = 0; i7 < this.n; i7++) {
-                this.staticScore[i7] = (iArr2[i7] * 2) + (iArr4[i7].length * 6);
+                this.staticScore[i7] = (iArr2[i7] * 2) + (iArr4[i7].length * 4);
             }
             this.deadline = System.nanoTime() + (Math.max(1L, j) * 1000000);
         }
