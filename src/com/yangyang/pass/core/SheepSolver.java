@@ -449,7 +449,10 @@ public final class SheepSolver {
                 long nanoTime2 = System.nanoTime();
                 long j = this.deadline - nanoTime2;
                 if (j > 0) {
-                    if (i2 != i - 1) {
+                    if (i2 == 0 && i > 1) {
+                        // 首轮（确定性）拿一半时间；剩余时间由后续随机轮平分
+                        j = Math.max(j / 2, 1L);
+                    } else if (i2 != i - 1) {
                         j = Math.max(j / (i - i2), 1L);
                     }
                     this.roundDeadline = nanoTime2 + j;
