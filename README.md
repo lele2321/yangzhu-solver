@@ -60,10 +60,13 @@ CSV 每行 4 列：`type,layer,rolNum,rowNum`。
 - 到上限后不再扩张（性能变差但不会 OOM）
 - 如需解更大的盘，可用 `-Xmx2g` 启动 JVM（上限封顶 2^25）
 
-## 实测（桌面 JVM，-Xmx512m）
+## 实测（桌面 JVM，-Xmx512m，timeout=120s，restarts=1）
 
-- `samples/small.csv`：12 张，几毫秒
-- `samples/world_291.csv`：291 张，22.4s 解出（88,262,356 节点，291 步）
+| 牌面 | 牌数 | 结果 | 步数 | 节点 | 耗时 |
+|---|---|---|---|---|---|
+| `samples/small.csv` | 12 | 解出 | 12 | — | 几毫秒 |
+| `samples/world_291_1eb653.csv` | 291 | 解出 | 291 | 18,736,063 | 4.18s |
+| `samples/world_291.csv` | 291 | 解出 | 291 | 88,262,356 | 22.99s |
 
 ## License
 
