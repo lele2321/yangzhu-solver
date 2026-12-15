@@ -363,7 +363,7 @@ public final class SheepSolver {
         private final int[] freePos;
         private int freeSize;
         private long hash;
-        private double jitter;
+        private int jitter;
         private final int[] kind;
         private int left;
         private int minLeft;
@@ -379,13 +379,13 @@ public final class SheepSolver {
         private final int slotLimit;
         private int slotTotal;
         private final int[] slots;
-        private final double[] staticScore;
+        private final int[] staticScore;
         private final int[][] unlocks;
         private final long[] zCard;
         private final long[][] zSlot;
         private final LongSet failed = new LongSet(65536);
         private final int[] scratchC = new int[512];
-        private final double[] scratchS = new double[512];
+        private final long[] keyBuf = new long[512];
         private int[] bestPath = new int[0];
 
         Search(int[] iArr, int[] iArr2, int i, int[][] iArr3, int[][] iArr4, int i2, long j, int i3, long j2) {
@@ -418,9 +418,9 @@ public final class SheepSolver {
                     this.zSlot[i5][i6] = random.nextLong();
                 }
             }
-            this.staticScore = new double[this.n];
+            this.staticScore = new int[this.n];
             for (int i7 = 0; i7 < this.n; i7++) {
-                this.staticScore[i7] = (iArr2[i7] * 2.0d) + (iArr4[i7].length * 6.0d);
+                this.staticScore[i7] = (iArr2[i7] * 2) + (iArr4[i7].length * 6);
             }
             this.deadline = System.nanoTime() + (Math.max(1L, j) * 1000000);
         }
@@ -443,7 +443,7 @@ public final class SheepSolver {
                 }
                 reset();
                 this.randomized = i2 > 0;
-                this.jitter = i2 == 0 ? 0.0d : 700.0d * i2;
+                this.jitter = i2 == 0 ? 0 : 700 * i2;
                 this.nodes = 0L;
                 this.aborted = false;
                 long nanoTime2 = System.nanoTime();
@@ -597,70 +597,50 @@ public final class SheepSolver {
         }
 
         private int candidates() {
-            int i;
-            double d;
             if (this.freeSize == 0) {
                 return 0;
             }
             int[] iArr = this.freeKindBuf;
             Arrays.fill(iArr, 0);
-            int i2 = 0;
-            while (true) {
-                if (i2 >= this.freeSize) {
-                    break;
-                }
+            for (int i2 = 0; i2 < this.freeSize; i2++) {
                 int i3 = this.kind[this.freeArr[i2]];
                 iArr[i3] = iArr[i3] + 1;
-                i2++;
             }
             boolean z = this.slotTotal >= this.slotLimit - 1;
-            int i4 = 0;
+            int n = 0;
             for (int i5 = 0; i5 < this.freeSize; i5++) {
                 int i6 = this.freeArr[i5];
                 int i7 = this.kind[i6];
                 int i8 = this.slots[i7];
+                int d;
                 if (i8 == 2) {
-                    d = 1000000.0d;
+                    d = 1000000;
                 } else if (i8 == 1) {
-                    d = 1200.0d;
+                    d = 1200;
                 } else {
                     if (z) {
                         continue;
                     }
-                    d = 0.0d;
+                    d = 0;
                 }
-                double d2 = d + this.staticScore[i6];
+                int score = d + this.staticScore[i6];
                 if (this.cntKind[i7] <= 3) {
-                    d2 += 250.0d;
+                    score += 250;
                 }
                 if (iArr[i7] >= 3) {
-                    d2 += 400.0d;
+                    score += 400;
                 }
-                if (this.randomized && this.jitter > 0.0d) {
-                    d2 += this.rnd.nextDouble() * this.jitter;
+                if (this.randomized && this.jitter > 0) {
+                    score += this.rnd.nextInt(this.jitter + 1);
                 }
-                this.scratchC[i4] = i6;
-                this.scratchS[i4] = d2;
-                i4++;
+                this.keyBuf[n] = (((long) score) << 20) | i6;
+                n++;
             }
-            for (i = 1; i < i4; i++) {
-                double d3 = this.scratchS[i];
-                int i9 = this.scratchC[i];
-                int i10 = i - 1;
-                while (i10 >= 0 && this.scratchS[i10] < d3) {
-                    double[] dArr = this.scratchS;
-                    double d4 = dArr[i10];
-                    int i11 = i10 + 1;
-                    dArr[i11] = d4;
-                    int[] iArr2 = this.scratchC;
-                    iArr2[i11] = iArr2[i10];
-                    i10--;
-                }
-                int i12 = i10 + 1;
-                this.scratchS[i12] = d3;
-                this.scratchC[i12] = i9;
+            Arrays.sort(this.keyBuf, 0, n);
+            for (int t = 0; t < n; t++) {
+                this.scratchC[t] = (int) (this.keyBuf[n - 1 - t] & 0xFFFFF);
             }
-            return i4;
+            return n;
         }
 
         private boolean dfs() {
@@ -710,8 +690,15 @@ public final class SheepSolver {
                     iArr2[i6] = i3;
                     if (this.left == 0) {
                         dfs = true;
+                    } else if (this.slotTotal >= this.slotLimit) {
+                        dfs = false;
                     } else {
-                        dfs = this.slotTotal >= this.slotLimit ? false : dfs();
+                        int curSlot = this.slots[i4];
+                        if (curSlot != 0 && this.cntKind[i4] < 3 - curSlot) {
+                            dfs = false;
+                        } else {
+                            dfs = dfs();
+                        }
                     }
                     if (dfs) {
                         return true;
