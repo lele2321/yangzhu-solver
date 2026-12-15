@@ -425,7 +425,7 @@ public final class SheepSolver {
             }
             this.staticScore = new int[this.n];
             for (int i7 = 0; i7 < this.n; i7++) {
-                this.staticScore[i7] = (iArr2[i7] * 2) + (iArr4[i7].length * 4);
+                this.staticScore[i7] = (iArr2[i7] * 2) + (iArr4[i7].length * 1);
             }
             this.deadline = System.nanoTime() + (Math.max(1L, j) * 1000000);
         }
@@ -633,7 +633,7 @@ public final class SheepSolver {
                 if (i8 == 2) {
                     d = 1000000;
                 } else if (i8 == 1) {
-                    d = 1200;
+                    d = 300;
                 } else {
                     if (z) {
                         continue;
@@ -642,7 +642,7 @@ public final class SheepSolver {
                 }
                 int score = d + this.staticScore[i6];
                 if (this.cntKind[i7] <= 3) {
-                    score += 250;
+                    score += 400;
                 }
                 if (iArr[i7] >= 3) {
                     score += 400;
