@@ -607,11 +607,23 @@ public final class SheepSolver {
                 iArr[i3] = iArr[i3] + 1;
             }
             boolean z = this.slotTotal >= this.slotLimit - 1;
+            // 安全步：有能立刻凑满 3 张的可拿牌时，只走这种牌（免费腾槽位，不影响其余步）
+            boolean anyComplete = false;
+            for (int i5 = 0; i5 < this.freeSize; i5++) {
+                int i6 = this.freeArr[i5];
+                if (this.slots[this.kind[i6]] == 2) {
+                    anyComplete = true;
+                    break;
+                }
+            }
             int n = 0;
             for (int i5 = 0; i5 < this.freeSize; i5++) {
                 int i6 = this.freeArr[i5];
                 int i7 = this.kind[i6];
                 int i8 = this.slots[i7];
+                if (anyComplete && i8 != 2) {
+                    continue;
+                }
                 int d;
                 if (i8 == 2) {
                     d = 1000000;
