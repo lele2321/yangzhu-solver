@@ -1,21 +1,26 @@
-MIT License
+非商业同源许可 v1.0
+（NOT A NON-COMMERCIAL OPEN-SOURCE LICENSE — 非 OSI 开源许可）
 
 Copyright (c) 2026 yangzhu contributors
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+一、允许
+1. 任何自然人或组织可阅读、下载、复制本项目的源代码及相关文件（下称“本作品”）。
+2. 可将本作品用于个人学习、研究、教学、评测等非商业用途，并可修改、创作衍生作品。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+二、禁止
+1. 禁止任何形式的商业使用，包括但不限于：出售本作品或基于本作品的修改版；
+   将本作品（或其修改版）作为付费服务、付费软件、带广告的产品、商业产品的一部分提供；
+   以营利为目的使用本作品的代码或算法。
+2. 禁止闭源分发：任何修改、衍生作品必须以同一许可（本许可）公开全部源代码，
+   并保留本许可文件与版权声明；不得以闭源、专有或其他限制性条款分发。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+三、条件
+1. 任何再分发或衍生作品必须保留本 License 文件、版权声明与许可声明。
+2. 若在修改版中引用原项目，请注明来源。
+
+四、免责声明
+本作品按“现状”提供，不附带任何明示或默示的担保，包括但不限于适用性、可靠性或
+不侵权的担保。作者不对因使用本作品引起的任何直接或间接损失负责。
+
+本许可不是 OSI 认可的开源许可：开放源代码许可不允许限制商业使用；
+本作品属于 “source-available / 非商业可用” 许可。
