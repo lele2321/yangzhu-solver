@@ -209,6 +209,9 @@ static void set_add(uint64_t x) {
 }
 
 
+/* 候选列表按搜索深度分槽存放（避免 dfs 每层 2KB 的栈帧） */
+static int candRow[MAXN][MAXN];
+
 static int dfs(void) {
     if (set_oom) { aborted = 1; return 0; }
     if (left == 0) return 1;
@@ -220,7 +223,7 @@ static int dfs(void) {
     if (left < minLeft) { minLeft = left; bestLen = pathLen; memcpy(bestPath, path, pathLen * sizeof(int)); }
     int m = candidates();
     if (m == 0) { set_add(hash_); return 0; }
-    int localC[MAXN]; memcpy(localC, candC, m * sizeof(int));
+    int *localC = candRow[pathLen]; memcpy(localC, candC, m * sizeof(int));
     for (int t = 0; t < m; t++) {
         int c = localC[t]; int k = kind[c];
         if (slotTotal >= 6 && slots[k] != 2) continue;
