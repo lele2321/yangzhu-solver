@@ -114,7 +114,7 @@ static int candidates(void) {
         if (anyComplete && v != 2) continue;
         int s;
         if (v == 2) s = 1000000;
-        else if (v == 1) s = 1200;
+        else if (v == 1) s = 0;   /* 去掉“槽内已有1张优先”，只保留能凑满的优先 */
         else { if (mustClear) continue; s = 0; }
         /* staticScore removed */
         /* cntKind bonus removed */
