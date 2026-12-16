@@ -102,8 +102,6 @@ static void undo(int c, int old) {
 static int candC[MAXN]; static int candS[MAXN];
 static int candidates(void) {
     if (freeSize == 0) return 0;
-    int freeKind[MAXK]; memset(freeKind, 0, sizeof(int) * nk);
-    for (int t = 0; t < freeSize; t++) freeKind[kind[freeArr[t]]]++;
     int mustClear = slotTotal >= 6;
     // 安全步：有可立刻凑满 3 张的牌时，只走这种牌
     int anyComplete = 0;
