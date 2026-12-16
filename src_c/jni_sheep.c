@@ -132,7 +132,7 @@ JNIEXPORT jintArray JNICALL Java_com_lc_sheepassist_NativeSheep_solveNative(
     failed.cap = 0;
     failed.sz = 0;
     set_oom = 0;
-    set_init((size_t) 1 << 22);
+    set_init((size_t) 1 << 23);
 
     int rounds = restarts < 1 ? 1 : restarts;
     if (rounds > 32) rounds = 32;

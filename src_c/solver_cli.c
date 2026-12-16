@@ -84,7 +84,7 @@ int main(int argc, char **argv) {
     deadline_ = t0 + timeout;
     nodeBudget = 500000000LL;
     SET_MAX_CAP = (size_t) 1 << 26;
-    set_init((size_t) 1 << 22);
+    set_init((size_t) 1 << 23);
 
     int solved = 0;
     minLeft = n; bestLen = 0;
