@@ -2,7 +2,7 @@
 
 纯 C99 求解器，零第三方依赖（Linux/Android 上用极简 libc 都能跑）。输入牌面（每张牌的种类、层、行列），输出一个通关点击顺序。
 
-> 之前是 Java 版；现在仓库和羊祝 app 用的是同一份 **C 核心**。
+> 早期为 Java 版，现已全部改为 **C 核心**。
 
 ## 目录
 
@@ -10,7 +10,7 @@
 src_c/
   solver.c        核心：状态、候选、剪枝、DFS、Zobrist 失败集
   solver_cli.c    命令行入口
-  jni_sheep.c     Android JNI 封装（羊祝 app 用）
+  jni_sheep.c     Android JNI 封装（可选）
   minic.c         无 libc 交叉编译用的极简 libc（mmap + 系统调用）
 samples/
   small.csv            小样例
