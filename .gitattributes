@@ -1,0 +1,4 @@
+# 强制 GitHub Linguist 按 C 统计，避免历史 Java 遗留 / 缓存干扰
+*.c linguist-language=C
+*.h linguist-language=C
+*.java linguist-vendored
