@@ -37,14 +37,14 @@ Makefile
 
 ```bash
 # 直接编译（没有 make 也行）
-gcc -O2 -pthread -o solver src_c/solver_cli.c
+gcc -O3 -pthread -o solver src_c/solver_cli.c
 ./solver samples/small.csv 5000 1
 # usage: solver <board.csv> [timeout_ms=15000] [restarts=1]
 ```
 
 CSV 每行 4 列：`type,layer,rolNum,rowNum`。
 
-## 实测（桌面，gcc -O2，单线程）
+## 实测（桌面，gcc -O3，单线程）
 
 | 牌面 | 牌数 | 结果 | 节点 | 耗时 |
 |---|---|---|---|---|
